@@ -202,4 +202,4 @@ MIT License - Feel free to modify and extend!
 
 ## Creator
 
-**IntelliAgent** was created by **Milan Jyoti Ray** - An advanced multi-tool AI assistant designed to demonstrate the capabilities of browser-based agent reasoning and intelligent workflow automation.
+**IntelliAgent** was created by **Milanjyoti Ray** - An advanced multi-tool AI assistant designed to demonstrate the capabilities of browser-based agent reasoning and intelligent workflow automation.
