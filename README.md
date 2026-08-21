@@ -4,13 +4,15 @@ A sophisticated browser-based AI agent that leverages multiple tools in an intel
 
 ## Features
 
-- **Multi-LLM Support**: OpenAI, Anthropic, and Google models
+- **Multi-LLM Support**: 2026 Flagship models for OpenAI (GPT-4o, o3-mini), Anthropic (Claude 3.7 Sonnet), and Google (Gemini 2.5 Flash & Pro)
+- **Native Function Calling**: Official native tool call integration across OpenAI, Anthropic, and Gemini APIs
 - **Intelligent Tool Integration**:
-  - Google Search API for real-time web information retrieval
-  - AI Pipe API for flexible data workflows and processing
-  - JavaScript Code Execution (secure browser-based execution)
-- **Smart Reasoning Loop**: Continues executing tools until the task is complete
-- **Professional UI**: Modern, responsive interface with comprehensive error handling
+  - Web Search API (Google Custom Search & CORS-free Wikipedia REST Search)
+  - AI Pipe API for flexible data workflows and text analysis
+  - JavaScript & Data Science Code Execution with statistical utilities
+- **Interactive Visualizations**: Integrated **Chart.js** rendering for dynamic data science charts inside the chat interface
+- **Rich Markdown Formatting**: Complete markdown rendering (`marked.js`) with code syntax highlighting (`Prism.js`)
+- **Chat Export & Persistence**: Export conversation transcripts to Markdown (`.md`) or JSON (`.json`), with `localStorage` settings persistence
 
 ## Setup
 
