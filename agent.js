@@ -64,6 +64,17 @@ class LLMAgent {
             });
         }
 
+        // Prompt chip click handlers
+        document.querySelectorAll('.prompt-chip').forEach(chip => {
+            chip.addEventListener('click', (e) => {
+                const promptText = e.target.getAttribute('data-prompt');
+                if (promptText && this.userInputEl) {
+                    this.userInputEl.value = promptText;
+                    this.handleUserInput();
+                }
+            });
+        });
+
         // Initialize with welcome message
         this.addMessage('agent', 'Welcome to **IntelliAgent**! 🧠 I\'m your advanced AI assistant with multi-tool ReAct reasoning loop capabilities.\n\nI can help you with:\n- 🔍 **Real-time web search** (Google & Wikipedia)\n- 🤖 **AI workflows** (Summarization, Analysis, Translation)\n- 📊 **JavaScript & Data Science Code Execution** (with interactive Chart.js visualizations)\n\nConfigure your API keys above or explore my capabilities right away in Demo Mode. What would you like to accomplish today?');
         this.updateMessageCount();

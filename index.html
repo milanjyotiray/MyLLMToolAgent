@@ -5,163 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IntelliAgent - Advanced Multi-Tool AI Assistant</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .conversation {
-            height: 500px;
-            overflow-y: auto;
-            border: none;
-            border-radius: 12px;
-            padding: 1.5rem;
-            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
-            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .message {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            transition: transform 0.2s ease;
-        }
-        .message:hover {
-            transform: translateY(-2px);
-        }
-        .user-message {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            margin-left: 2rem;
-        }
-        .agent-message {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            margin-right: 2rem;
-        }
-        .tool-result {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            font-family: 'JetBrains Mono', 'Consolas', monospace;
-            font-size: 0.875rem;
-            margin: 1rem 3rem;
-        }
-        .thinking {
-            opacity: 0.8;
-            font-style: italic;
-        }
-        .code-execution {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-            border: none;
-            border-radius: 12px;
-            padding: 1rem;
-            margin: 1rem 0;
-            color: #2d3748;
-            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
-        }
-        .spinner-border-sm {
-            width: 1rem;
-            height: 1rem;
-        }
-        .professional-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2rem 0;
-            margin-bottom: 2rem;
-            border-radius: 15px;
-        }
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .card-header {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            color: white;
-            border: none;
-            border-radius: 15px 15px 0 0 !important;
-            padding: 1rem 1.5rem;
-        }
-        .btn-clear {
-            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-            border: none;
-            color: white;
-            border-radius: 25px;
-            padding: 8px 20px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-        .btn-clear:hover {
-            background: linear-gradient(135deg, #ee5a24 0%, #d63031 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(238, 90, 36, 0.4);
-            color: white;
-        }
-        .form-control, .form-select {
-            border-radius: 10px;
-            border: 2px solid #e9ecef;
-            transition: all 0.3s ease;
-        }
-        .form-control:focus, .form-select:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-        }
-        .badge {
-            border-radius: 20px;
-            padding: 0.5rem 1rem;
-        }
-        .status-indicator {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.5rem 1rem;
-            background: rgba(255,255,255,0.1);
-            border-radius: 25px;
-            margin: 0.25rem;
-        }
-        .conversation-header {
-            display: flex;
-            justify-content: between;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        .message-count {
-            font-size: 0.875rem;
-            opacity: 0.7;
-        }
-    </style>
 </head>
 <body>
-    <div class="container-fluid">
-        <!-- Professional Header -->
-        <div class="professional-header text-center">
-            <div class="container">
-                <h1 class="display-4 fw-bold mb-3">
-                    <i class="fas fa-brain me-3"></i>IntelliAgent
-                </h1>
-                <p class="lead mb-0">Advanced Multi-Tool AI Assistant with Real-Time Search, Workflows & Code Execution</p>
+    <!-- Navbar Header -->
+    <div class="professional-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div class="d-flex align-items-center">
+                    <div class="p-3 bg-dark rounded-3 border border-secondary me-3 shadow">
+                        <i class="fas fa-brain fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h1 class="h2 mb-1 gradient-title">IntelliAgent</h1>
+                        <p class="small text-muted mb-0">Multi-Tool ReAct Reasoning Loop & Data Science Intelligence</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-success p-2"><i class="fas fa-signal me-1"></i>System Active</span>
+                    <span class="badge bg-dark border border-secondary p-2"><i class="fas fa-shield-alt me-1"></i>Client Sandbox</span>
+                </div>
             </div>
         </div>
+    </div>
 
-        <div class="container">
-            <div class="row">
-                <div class="col-xl-10 mx-auto">
-                
+    <div class="container pb-5">
+        <div class="row">
+            <div class="col-xl-10 mx-auto">
+            
                 <!-- Alert container -->
                 <div id="alert-container"></div>
                 
-                <!-- Model Configuration -->
+                <!-- Model Configuration Card -->
                 <div class="card mb-4">
-                    <div class="card-header">
-                        <h5 class="mb-0"><i class="fas fa-cog me-2"></i>IntelliAgent Configuration</h5>
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-sliders-h me-2 text-primary"></i>Agent Configuration</h5>
+                        <span class="badge bg-dark border border-secondary"><i class="fas fa-key me-1 text-warning"></i>API Settings</span>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body p-4">
                         <div class="row">
                             <div class="col-lg-4 col-md-6 mb-3">
-                                <label for="llm-provider" class="form-label fw-semibold">LLM Provider</label>
+                                <label for="llm-provider" class="form-label">LLM Provider</label>
                                 <select class="form-select" id="llm-provider">
                                     <option value="openai">OpenAI GPT</option>
                                     <option value="anthropic">Anthropic Claude</option>
@@ -169,50 +58,45 @@
                                 </select>
                             </div>
                             <div class="col-lg-4 col-md-6 mb-3">
-                                <label for="api-key" class="form-label fw-semibold">API Key</label>
-                                <input type="password" class="form-control" id="api-key" placeholder="Enter your API key">
+                                <label for="api-key" class="form-label">API Key</label>
+                                <input type="password" class="form-control" id="api-key" placeholder="Enter API Key (Optional for Demo)">
                             </div>
                             <div class="col-lg-4 col-md-6 mb-3">
-                                <label for="model-name" class="form-label fw-semibold">Model</label>
+                                <label for="model-name" class="form-label">Model Identifier</label>
                                 <input type="text" class="form-control" id="model-name" value="gpt-4o" placeholder="Model name">
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-lg-6 col-md-6 mb-3">
-                                <label for="google-search-key" class="form-label fw-semibold">Google Search API Key <small class="text-muted">(Optional)</small></label>
-                                <input type="password" class="form-control" id="google-search-key" placeholder="Google Search API Key">
+                            <div class="col-lg-6 col-md-6 mb-3 mb-md-0">
+                                <label for="google-search-key" class="form-label">Google Search API Key <small class="text-muted">(Optional)</small></label>
+                                <input type="password" class="form-control" id="google-search-key" placeholder="Custom Search Key">
                             </div>
-                            <div class="col-lg-6 col-md-6 mb-3">
-                                <label for="search-engine-id" class="form-label fw-semibold">Search Engine ID <small class="text-muted">(Optional)</small></label>
-                                <input type="text" class="form-control" id="search-engine-id" placeholder="Custom Search Engine ID">
+                            <div class="col-lg-6 col-md-6">
+                                <label for="search-engine-id" class="form-label">Search Engine ID <small class="text-muted">(Optional)</small></label>
+                                <input type="text" class="form-control" id="search-engine-id" placeholder="Custom CX Identifier">
                             </div>
-                        </div>
-                        <div class="alert alert-info border-0" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white;">
-                            <i class="fas fa-info-circle me-2"></i>
-                            <strong>Smart Search:</strong> Uses DuckDuckGo/Wikipedia APIs when Google keys aren't provided. 
-                            <strong>Demo Mode:</strong> Works without any API keys for testing.
                         </div>
                     </div>
                 </div>
 
-                <!-- Conversation Area -->
+                <!-- Conversation Card -->
                 <div class="card mb-4">
                     <div class="card-header">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                            <h5 class="mb-0"><i class="fas fa-comments me-2"></i>IntelliAgent Conversation</h5>
+                            <h5 class="mb-0"><i class="fas fa-comments me-2 text-info"></i>Agent Workspace Conversation</h5>
                             <div class="d-flex align-items-center gap-2">
-                                <span class="message-count" id="message-count">0 messages</span>
+                                <span class="badge bg-dark border border-secondary text-muted" id="message-count">0 messages</span>
                                 <div class="dropdown d-inline-block">
                                     <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" id="export-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="fas fa-download me-1"></i>Export
+                                        <i class="fas fa-download me-1 text-primary"></i>Export
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="export-dropdown">
-                                        <li><a class="dropdown-item" href="#" id="export-markdown"><i class="fab fa-markdown me-2 text-primary"></i>Export Markdown</a></li>
-                                        <li><a class="dropdown-item" href="#" id="export-json"><i class="fas fa-code me-2 text-success"></i>Export JSON</a></li>
+                                        <li><a class="dropdown-item" href="#" id="export-markdown"><i class="fab fa-markdown me-2 text-primary"></i>Export Markdown (.md)</a></li>
+                                        <li><a class="dropdown-item" href="#" id="export-json"><i class="fas fa-code me-2 text-success"></i>Export JSON (.json)</a></li>
                                     </ul>
                                 </div>
                                 <button class="btn btn-clear btn-sm" id="clear-chat" title="Clear conversation">
-                                    <i class="fas fa-trash me-1"></i>Clear Chat
+                                    <i class="fas fa-trash me-1"></i>Clear Workspace
                                 </button>
                             </div>
                         </div>
@@ -222,69 +106,62 @@
                     </div>
                 </div>
 
-                <!-- Input Area -->
+                <!-- Input Area Card -->
                 <div class="card mb-4">
-                    <div class="card-body">
+                    <div class="card-body p-4">
                         <div class="input-group">
                             <input type="text" class="form-control form-control-lg" id="user-input" 
-                                   placeholder="Ask IntelliAgent anything... (e.g., 'Analyze data and plot a chart of quantum computing growth')" 
+                                   placeholder="Ask IntelliAgent... (e.g. 'Plot a chart comparing top LLM models' or 'Research quantum computing')" 
                                    autocomplete="off">
                             <button class="btn btn-primary btn-lg px-4" type="button" id="send-btn">
                                 <span id="send-text"><i class="fas fa-paper-plane me-2"></i>Send</span>
                                 <span id="send-spinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
                             </button>
                         </div>
-                        <div class="mt-3">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <small class="text-muted">
-                                        <i class="fas fa-lightbulb me-1"></i>
-                                        <strong>Quick Start:</strong> Try "Plot a bar chart of top AI models performance"
-                                    </small>
-                                </div>
-                                <div class="col-md-6 text-md-end">
-                                    <small class="text-muted">
-                                        <i class="fas fa-keyboard me-1"></i>
-                                        Press Enter to send
-                                    </small>
-                                </div>
-                            </div>
+                        
+                        <!-- Quick Prompt Chips -->
+                        <div class="prompt-chips-container mt-3">
+                            <span class="text-muted small me-2 d-flex align-items-center"><i class="fas fa-bolt me-1 text-warning"></i>Quick Prompts:</span>
+                            <button class="prompt-chip" data-prompt="Plot a bar chart of top AI LLM benchmarks performance">📈 Chart LLM Benchmarks</button>
+                            <button class="prompt-chip" data-prompt="Research the latest quantum computing breakthroughs in 2026">🔍 Search Quantum Tech</button>
+                            <button class="prompt-chip" data-prompt="Execute a JavaScript code to calculate statistics (mean, median, stdDev) for sample dataset">⚡ Compute Data Stats</button>
+                            <button class="prompt-chip" data-prompt="Interview me to create a blog post about IBM's AI strategy">📝 Blog Interview</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Tool Status -->
+                <!-- Tool Capabilities Card -->
                 <div class="card">
                     <div class="card-header">
-                        <h5 class="mb-0"><i class="fas fa-tools me-2"></i>IntelliAgent Capabilities</h5>
+                        <h5 class="mb-0"><i class="fas fa-microchip me-2 text-success"></i>Agent Capabilities & Data Tools</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body p-4">
                         <div class="row mb-4">
-                            <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="col-lg-4 col-md-6 mb-3 mb-lg-0">
                                 <div class="status-indicator w-100 text-center">
-                                    <i class="fas fa-search me-2"></i>
+                                    <i class="fas fa-globe-americas me-2 text-info fs-5"></i>
                                     <span class="badge bg-success">Active</span>
-                                    <strong class="ms-2">Smart Search</strong>
+                                    <strong class="ms-2">CORS-Free Search</strong>
                                 </div>
                                 <small class="text-muted d-block mt-2 text-center">
-                                    Google, DuckDuckGo, Wikipedia
+                                    Google Custom & Wikipedia REST
                                 </small>
                             </div>
-                            <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="col-lg-4 col-md-6 mb-3 mb-lg-0">
                                 <div class="status-indicator w-100 text-center">
-                                    <i class="fas fa-brain me-2"></i>
+                                    <i class="fas fa-project-diagram me-2 text-primary fs-5"></i>
                                     <span class="badge bg-success">Active</span>
                                     <strong class="ms-2">AI Workflows</strong>
                                 </div>
                                 <small class="text-muted d-block mt-2 text-center">
-                                    Analysis, Summarization, Translation
+                                    Summarize, Sentiment, Outline
                                 </small>
                             </div>
-                            <div class="col-lg-4 col-md-6 mb-3">
+                            <div class="col-lg-4 col-md-6">
                                 <div class="status-indicator w-100 text-center">
-                                    <i class="fas fa-chart-bar me-2"></i>
+                                    <i class="fas fa-chart-line me-2 text-warning fs-5"></i>
                                     <span class="badge bg-success">Active</span>
-                                    <strong class="ms-2">Code & Chart Viz</strong>
+                                    <strong class="ms-2">Chart & Code Exec</strong>
                                 </div>
                                 <small class="text-muted d-block mt-2 text-center">
                                     JavaScript, Data Science, Chart.js
@@ -293,8 +170,8 @@
                         </div>
                         
                         <div class="row">
-                            <div class="col-md-6">
-                                <h6 class="fw-bold text-muted mb-3"><i class="fas fa-robot me-2"></i>Supported Models</h6>
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <h6 class="fw-bold text-muted mb-3"><i class="fas fa-robot me-2 text-primary"></i>2026 Supported LLM Models</h6>
                                 <div class="small">
                                     <div class="mb-2">
                                         <strong>OpenAI:</strong> 
@@ -317,13 +194,13 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <h6 class="fw-bold text-muted mb-3"><i class="fas fa-cogs me-2"></i>Key Features</h6>
-                                <ul class="list-unstyled small">
-                                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Multi-tool ReAct reasoning loops</li>
-                                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Native Gemini & Claude function calling</li>
-                                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Chart.js interactive data visualizations</li>
-                                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Rich Markdown text formatting</li>
-                                    <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Export chat history (Markdown / JSON)</li>
+                                <h6 class="fw-bold text-muted mb-3"><i class="fas fa-check-double me-2 text-emerald"></i>Key Architecture Features</h6>
+                                <ul class="list-unstyled small text-muted mb-0">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Multi-tool ReAct iterative reasoning loop</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Native Gemini REST function declarations</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Interactive Chart.js data visualization</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Rich Markdown formatting & Prism highlighting</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Chat export to Markdown (.md) & JSON (.json)</li>
                                 </ul>
                             </div>
                         </div>
@@ -336,13 +213,12 @@
         <footer class="text-center text-muted py-4 mt-5">
             <div class="container">
                 <small>
-                    <i class="fas fa-brain me-1"></i>
-                    IntelliAgent - Advanced Multi-Tool AI Assistant
+                    <i class="fas fa-brain me-1 text-primary"></i>
+                    <strong>IntelliAgent</strong> &bull; Tools in Data Science Subject Project
                 </small>
-                <div class="mt-2">
+                <div class="mt-1">
                     <small class="text-muted">
-                        <i class="fas fa-user-circle me-1"></i>
-                        Created by <strong>Milan Jyoti Ray</strong>
+                        Designed & Created by <strong>Milan Jyoti Ray</strong>
                     </small>
                 </div>
             </div>
@@ -355,7 +231,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
     <script src="agent.js"></script>
-</body>
-</html>
 </body>
 </html>
