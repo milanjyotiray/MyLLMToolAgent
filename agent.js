@@ -833,8 +833,8 @@ console.log("Std Deviation:", window.demoFunctions.stdDev([88.6, 91.2, 87.5, 90.
                 <small class="text-muted d-block mb-1">Source Code:</small>
                 <pre class="text-light mb-0"><code class="language-javascript">${this.escapeHtml(code)}</code></pre>
             </div>
-            ${result !== undefined && result !== null ? `<div class="mt-2 text-dark"><strong>Result:</strong> <code>${this.escapeHtml(String(result))}</code></div>` : ''}
-            ${logs.length > 0 ? `<div class="mt-2 text-dark"><strong>Console Output:</strong><br><pre class="bg-light p-2 rounded text-dark mb-0"><code>${logs.map(log => this.escapeHtml(log)).join('\n')}</code></pre></div>` : ''}
+            ${result !== undefined && result !== null ? `<div class="mt-2 text-light"><strong>Result:</strong> <code class="text-info">${this.escapeHtml(String(result))}</code></div>` : ''}
+            ${logs.length > 0 ? `<div class="mt-2 text-light"><strong>Console Output:</strong><br><pre class="bg-dark p-2 rounded text-light border border-secondary mb-0"><code>${logs.map(log => this.escapeHtml(log)).join('\n')}</code></pre></div>` : ''}
             ${chartConfig ? `
                 <div class="chart-container-wrapper mt-3">
                     <h6><i class="fas fa-chart-bar me-2 text-primary"></i>Interactive Chart Visualization</h6>
